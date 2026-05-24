@@ -47,4 +47,4 @@ ML-ready features — that improves forecast accuracy and AI inference quality.
 
 - [PredictHQ Documentation](https://docs.predicthq.com)
 - [API Reference](https://docs.predicthq.com/api)
-- [MCP Server](https://docs.predicthq.com/ai-and-agents/mcp-server)
+- [MCP Server](https://docs.predicthq.com/ai/mcp)
