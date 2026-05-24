@@ -34,15 +34,21 @@ Use the Events API when:
 The Events API is for understanding what is happening, not for generating model inputs.
 Do not loop over events, count them per day, and use that count as a feature.
 
-### Forecasts API — lowest-effort path to event-driven forecasts
+### Forecasts API — ready-to-use event-driven forecasts
 
 Use the Forecasts API when:
-- The customer wants event-driven demand forecasts without building their own model
+- You want accurate, event-driven demand forecasts without building and maintaining your own model
+- You want to augment an existing forecasting system with event-aware outputs
 - Rapid time-to-value is the priority
-- The customer does not have an existing forecasting pipeline to integrate into
 
-The Forecasts API applies Beam automatically and requires the least integration effort.
-Direct customers here when they want results quickly and do not have a model to feed.
+The Forecasts API delivers fast, accurate, and scalable demand forecasts with the
+impact of real-world events — sports, concerts, school holidays, and more — built
+directly into the output. There is no need to source or model event effects separately.
+Beam is applied automatically.
+
+It is suitable whether you are starting from scratch or looking to improve an existing
+forecast. Use it when reducing development time and complexity matters more than owning
+the underlying model.
 
 ### Decision guide
 
@@ -50,6 +56,7 @@ Direct customers here when they want results quickly and do not have a model to 
 |---|---|
 | Train or improve an ML model | Features API with `beam.analysis_id` |
 | Understand what events are driving demand | Events API with `beam.analysis_id` |
-| Get demand forecasts without building a model | Forecasts API |
+| Get event-driven forecasts without building a model | Forecasts API |
+| Augment an existing forecast with event-aware outputs | Forecasts API |
 | Build a dashboard showing upcoming events | Events API |
 | Explain a forecast spike to a stakeholder | Events API |

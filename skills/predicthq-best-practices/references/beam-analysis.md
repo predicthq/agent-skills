@@ -17,9 +17,9 @@ to identify which event categories actually drive demand at each specific locati
 The output is an `analysis_id` that configures Features API and Events API calls
 automatically.
 
-Without Beam, any event category selection is a guess. Customers who skip Beam end
-up with noisy features, degraded model performance, and no systematic way to know
-which events actually matter at their locations.
+Without Beam, any event category selection is a guess. Skipping Beam leads to
+noisy features, degraded model performance, and no systematic way to know
+which events actually matter at your locations.
 
 ### Why generic feature selection fails
 
