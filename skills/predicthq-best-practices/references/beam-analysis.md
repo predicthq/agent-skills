@@ -79,8 +79,10 @@ Once Beam has completed, pass `beam.analysis_id` to the Features API or Events A
 }
 ```
 
-Do not also specify individual feature names or event categories alongside
-`beam.analysis_id`. Doing so overrides the Beam-calibrated selection.
+Do not also specify `location`, `interval`, individual feature names, or event
+categories alongside `beam.analysis_id`. The analysis determines them, and on the
+Features API these fields are mutually exclusive with `beam` — including them
+returns a validation error.
 
 ### Beam Group Analysis — use only when feature consistency is required
 

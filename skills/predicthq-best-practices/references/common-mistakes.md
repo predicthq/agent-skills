@@ -37,7 +37,6 @@ model.fit(X=daily_counts, y=demand)
 features = client.features.obtain_features(
     active={"gte": start, "lte": end},
     beam={"analysis_id": analysis_id},
-    interval="day"
 )
 model.fit(X=features, y=demand)
 ```
@@ -67,19 +66,22 @@ to another. Create one Beam analysis per location.
 PredictHQ's models improve over time and event dynamics shift. Refresh Saved
 Locations and Beam analyses at least monthly to keep results current.
 
-### Specifying individual features alongside `beam.analysis_id`
+### Specifying `location`, `interval`, or individual features alongside `beam.analysis_id`
 
 When using `beam.analysis_id` in a Features API call, do not also specify
-individual feature names. Doing so overrides the Beam-calibrated selection.
+`location`, `interval`, or individual `phq_*` feature names. These are mutually
+exclusive with `beam` — the analysis determines them, and including any of them
+returns a validation error rather than overriding the calibration.
 
 ```json
-// Incorrect — individual features override beam calibration
+// Incorrect — mutually exclusive with beam; returns a validation error
 {
   "beam": { "analysis_id": "ana_xyz" },
+  "interval": "day",
   "phq_attendance_concerts": { "stats": ["sum"] }
 }
 
-// Correct — let beam.analysis_id determine which features to return
+// Correct — let beam.analysis_id determine location, interval, and features
 {
   "beam": { "analysis_id": "ana_xyz" }
 }

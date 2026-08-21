@@ -73,19 +73,20 @@ Once Beam has completed, call `POST /v1/features/` with `beam.analysis_id`:
   },
   "beam": {
     "analysis_id": "ana_xyz789"
-  },
-  "interval": "day"
+  }
 }
 ```
 
 Using `beam.analysis_id` automatically:
 - Applies the correct location boundary
+- Derives the aggregation interval from the analysis
 - Filters to event categories Beam identified as relevant
 - Applies the correct rank thresholds for the location
 - Returns pre-engineered daily or weekly features ready for model input
 
-**Do not** also specify individual features in the request body when using
-`beam.analysis_id`. This overrides the Beam-calibrated selection.
+**Do not** also specify `location`, `interval`, or individual `phq_*` features in
+the request body when using `beam.analysis_id`. These are mutually exclusive with
+`beam` and the request will be rejected with a validation error.
 
 ### Step 4 — Events API for Drill-Down
 
