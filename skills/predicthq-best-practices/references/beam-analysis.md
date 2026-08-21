@@ -44,11 +44,15 @@ POST /v1/beam/analyses
   },
   "demand_type": {
     "industry": "accommodation",
-    "unit": "occupancy",
-    "week_start_day": "monday"
+    "interval": "week",
+    "week_start_day": "monday",
+    "unit_descriptor": "Occupancy Rate"
   }
 }
 ```
+
+Describe the unit of demand in `unit_descriptor` (free text). `week_start_day` applies
+only to weekly analyses, where it is required.
 
 ### Always create the Saved Location first
 
@@ -73,6 +77,10 @@ Once Beam has completed, pass `beam.analysis_id` to the Features API or Events A
 
 ```json
 {
+  "active": {
+    "gte": "2024-01-01",
+    "lte": "2024-03-31"
+  },
   "beam": {
     "analysis_id": "ana_xyz789"
   }
